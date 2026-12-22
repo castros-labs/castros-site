@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  photo: ImageMetadata;
+  title: string;
+  /** Second line of the title. */
+  title2?: string;
+  text: string;
+  /** "main" opens the home page, "page" the others and "closing" ends a page. */
+  kind?: 'main' | 'page' | 'closing';
+}
+
+const { photo, title, title2, text, kind = 'page' } = Astro.props;
+const Heading = kind === 'closing' ? 'h2' : 'h1';
+---
+
+<section class:list={['hero', kind]}>
+  <Photo src={photo} sizes="100vw" first={kind !== 'closing'} />
+  <div class="wrap">
+    <Heading>{title}{title2 && <>{' '}<br />{title2}</>}</Heading>
+    <p>{text}</p>
+    <slot />
+  </div>
+</section>

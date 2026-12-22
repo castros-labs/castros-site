@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { content } from '../content/site';
+import { HTML_LANG, LANGS, path, type Lang, type Page } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Undefined in the 404 page, which is not indexed. */
+  page?: Page | undefined;
+  title?: string;
+}
+
+const { lang, page, title } = Astro.props;
+const t = content[lang];
+const meta = page && t.meta[page];
+const url = (to: string) => new URL(to, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta?.title ?? title}</title>
+    <meta name="theme-color" content="#050505" />
+    {/* Phone numbers are already links. */}
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      page && meta ? (
+        <>
+          <meta name="description" content={meta.description} />
+          <link rel="canonical" href={url(path(lang, page))} />
+          {LANGS.map((item) => (
+            <link rel="alternate" hreflang={HTML_LANG[item]} href={url(path(item, page))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={url(path('pt', page))} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Castro’s" />
+          <meta property="og:locale" content={lang === 'pt' ? 'pt_PT' : 'en_GB'} />
+          <meta property="og:title" content={meta.title} />
+          <meta property="og:description" content={meta.description} />
+          <meta property="og:url" content={url(path(lang, page))} />
+          <meta property="og:image" content={url('/share.jpg')} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.ui.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="content"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

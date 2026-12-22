@@ -1,0 +1,41 @@
+---
+interface Props {
+  name: 'whatsapp' | 'phone' | 'email';
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  {
+    name === 'whatsapp' && (
+      <>
+        <path d="M4 20l1.200-4A8 8 0 1 1 8.300 19z" />
+        <path d="M9 9.500c0 3 2.500 5.500 5.500 5.500" />
+      </>
+    )
+  }
+  {
+    name === 'phone' && (
+      <path d="M5 4h4l1.500 5L8 10.500a12 12 0 0 0 5.500 5.500l1.500-2.500 5 1.500v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z" />
+    )
+  }
+  {
+    name === 'email' && (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M4 7l8 6 8-6" />
+      </>
+    )
+  }
+</svg>

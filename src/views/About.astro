@@ -1,0 +1,44 @@
+---
+import Closing from '../components/Closing.astro';
+import Hero from '../components/Hero.astro';
+import Photo from '../components/Photo.astro';
+import { photos } from '../content/photos';
+import { content } from '../content/site';
+import type { Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<Base lang={lang} page="about">
+  <Hero photo={photos.about} title={t.about.title} text={t.about.intro} />
+  <section class="band wrap split">
+    <div>
+      <h2>{t.about.heading}</h2>
+      <p class="lead">{t.about.lead}</p>
+      {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <Photo src={photos.services} alt={t.about.photoAlt} sizes="(max-width: 700px) 90vw, 560px" />
+  </section>
+  <section class="band dark">
+    <div class="wrap">
+      <div class="heading"><h2>{t.about.promisesTitle}</h2></div>
+      <ul class="steps three">
+        {
+          t.about.promises.map((promise) => (
+            <li>
+              <h3>{promise.title}</h3>
+              <p>{promise.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <Closing lang={lang} />
+</Base>

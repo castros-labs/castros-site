@@ -1,0 +1,18 @@
+---
+import { photos } from '../content/photos';
+import { content } from '../content/site';
+import type { Lang } from '../i18n';
+import ContactButtons from './ContactButtons.astro';
+import Hero from './Hero.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<Hero kind="closing" photo={photos.contacts} title={t.closing.title} text={t.closing.text}>
+  <ContactButtons lang={lang} label={t.ui.talk} />
+</Hero>

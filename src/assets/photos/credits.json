@@ -1,0 +1,15 @@
+{
+  "licence": "https://unsplash.com/license",
+  "photos": {
+    "home.jpg": { "author": "Sandeep", "source": "https://unsplash.com/photos/l1uzgDexxd4", "changes": "brightened" },
+    "phone.jpg": { "author": "max bushuev", "source": "https://unsplash.com/photos/U46ib4fUniY" },
+    "laptop.jpg": { "author": "Samsung Memory", "source": "https://unsplash.com/photos/6RcDLyy0s1I" },
+    "tablet.jpg": { "author": "Sunil kumar", "source": "https://unsplash.com/photos/nb-yAvXS8rM" },
+    "console.jpg": { "author": "chris panas", "source": "https://unsplash.com/photos/oCQdAzy6u8I" },
+    "smartwatch.jpg": { "author": "pratik prasad", "source": "https://unsplash.com/photos/FPEBZJLD8Rs" },
+    "other.jpg": { "author": "Svitlanka Dlinnaya", "source": "https://unsplash.com/photos/Ou6MDRwsFOY" },
+    "about.jpg": { "author": "Mika Baumeister", "source": "https://unsplash.com/photos/kqXbY7ADClQ" },
+    "contacts.jpg": { "author": "Vishnu Mohanan", "source": "https://unsplash.com/photos/pfR18JNEMv8" },
+    "services.jpg": { "author": "Samsung Memory", "source": "https://unsplash.com/photos/fxKvHGDICcQ" }
+  }
+}

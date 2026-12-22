@@ -1,0 +1,56 @@
+---
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import {
+  area,
+  emailLink,
+  emailText,
+  phoneLink,
+  phoneText,
+  whatsappLink,
+} from '../config/contacts';
+import { photos } from '../content/photos';
+import { content } from '../content/site';
+import type { Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<Base lang={lang} page="contacts">
+  <Hero photo={photos.contacts} title={t.contacts.title} text={t.contacts.intro} />
+  <ul class="band wrap ways">
+    <li>
+      <a class="way dark" href={whatsappLink(lang)}>
+        <Icon name="whatsapp" /><strong>WhatsApp</strong><span>{t.ui.openChat}</span>
+      </a>
+    </li>
+    <li>
+      <a class="way grey" href={phoneLink}>
+        <Icon name="phone" /><strong>{t.ui.call}</strong><span>{phoneText}</span>
+      </a>
+    </li>
+    <li>
+      <a class="way grey" href={emailLink}>
+        <Icon name="email" /><strong>{t.ui.email}</strong><span>{emailText}</span>
+      </a>
+    </li>
+  </ul>
+  <section class="band grey">
+    <div class="wrap split top-aligned">
+      <div>
+        <h2>{area[lang]}</h2>
+        <p class="lead">{t.contacts.delivery}</p>
+      </div>
+      <div>
+        <h2>{t.contacts.helpTitle}</h2>
+        <p class="lead">{t.contacts.help}</p>
+      </div>
+    </div>
+  </section>
+</Base>

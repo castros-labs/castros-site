@@ -1,0 +1,40 @@
+---
+import Closing from '../components/Closing.astro';
+import Hero from '../components/Hero.astro';
+import Photo from '../components/Photo.astro';
+import { whatsappLink } from '../config/contacts';
+import { devicePhotos, photos } from '../content/photos';
+import { content } from '../content/site';
+import type { Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<Base lang={lang} page="services">
+  <Hero photo={photos.services} title={t.services.title} text={t.services.intro} />
+  <div class="band wrap">
+    {
+      t.services.list.map((service) => (
+        <section class="service" id={service.slug}>
+          <Photo src={devicePhotos[service.id]} sizes="(max-width: 700px) 90vw, 530px" />
+          <div>
+            <h2>{service.name}</h2>
+            <ul>
+              {service.faults.map((fault) => (
+                <li>{fault}</li>
+              ))}
+            </ul>
+            <a href={whatsappLink(lang)}>{t.ui.askFreeQuote}</a>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <Closing lang={lang} />
+</Base>

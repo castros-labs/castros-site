@@ -1,0 +1,48 @@
+---
+import { whatsappLink } from '../config/contacts';
+import { content } from '../content/site';
+import { HTML_LANG, LANGS, PAGES, path, type Lang, type Page } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Undefined in the 404 page. */
+  page?: Page | undefined;
+}
+
+const { lang, page } = Astro.props;
+const t = content[lang];
+const names: Record<Lang, string> = { pt: 'Português', en: 'English' };
+---
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href={path(lang, 'home')} aria-label={t.ui.homeLink}>
+      <img src="/logo-white.svg" alt="" width="110" height="62" />
+    </a>
+    <nav class="tabs" aria-label={t.ui.mainNav}>
+      {
+        PAGES.map((item) => (
+          <a href={path(lang, item)} aria-current={item === page ? 'page' : undefined}>
+            {t.nav[item]}
+          </a>
+        ))
+      }
+    </nav>
+    <nav class="languages" aria-label={t.ui.language}>
+      {
+        LANGS.map((item) => (
+          <a
+            href={path(item, page ?? 'home')}
+            hreflang={HTML_LANG[item]}
+            lang={HTML_LANG[item]}
+            aria-label={`${item.toUpperCase()}, ${names[item]}`}
+            aria-current={item === lang ? 'true' : undefined}
+          >
+            {item.toUpperCase()}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="button" href={whatsappLink(lang)}>{t.ui.askQuote}</a>
+  </div>
+</header>

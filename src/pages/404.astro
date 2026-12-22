@@ -1,0 +1,20 @@
+---
+import Hero from '../components/Hero.astro';
+import { photos } from '../content/photos';
+import { path } from '../i18n';
+import Base from '../layouts/Base.astro';
+---
+
+<Base lang="pt" title="Página não encontrada · Castro’s">
+  <Hero
+    photo={photos.contacts}
+    title="Esta página não existe."
+    text="O endereço pode ter mudado ou estar mal escrito."
+  >
+    <p lang="en">This page does not exist. The address may have changed or be misspelt.</p>
+    <div class="buttons">
+      <a class="button" href={path('pt', 'home')}>Ir para o início</a>
+      <a class="button line" href={path('en', 'home')} lang="en">Go to the home page</a>
+    </div>
+  </Hero>
+</Base>

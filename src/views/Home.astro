@@ -1,0 +1,76 @@
+---
+import Closing from '../components/Closing.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import Hero from '../components/Hero.astro';
+import Photo from '../components/Photo.astro';
+import Steps from '../components/Steps.astro';
+import { devicePhotos, photos } from '../content/photos';
+import { content } from '../content/site';
+import { path, type Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const [title, title2] = t.home.headline;
+---
+
+<Base lang={lang} page="home">
+  <Hero kind="main" photo={photos.home} title={title} title2={title2} text={t.home.intro}>
+    <ContactButtons lang={lang} label={t.ui.askQuote} />
+  </Hero>
+  <section class="dark">
+    <ul class="wrap facts">
+      {
+        t.home.facts.map((fact) => (
+          <li>
+            <strong>{fact.title}</strong>
+            <span>{fact.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="band wrap">
+    <div class="heading">
+      <h2>{t.home.servicesTitle}</h2>
+      <a class="button line" href={path(lang, 'services')}>{t.home.allServices}</a>
+    </div>
+    <ul class="tiles">
+      {
+        t.services.list.map((service) => (
+          <li>
+            <a class:list={['tile', service.id]} href={`${path(lang, 'services')}#${service.slug}`}>
+              <Photo
+                src={devicePhotos[service.id]}
+                sizes="(max-width: 960px) 46vw, min(30vw, 390px)"
+              />
+              <h3>{service.name}</h3>
+              <span>{service.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="band dark">
+    <div class="wrap">
+      <div class="heading"><h2>{t.home.stepsTitle}</h2></div>
+      <Steps steps={t.process.steps} />
+    </div>
+  </section>
+  <section class="band wrap split">
+    <Photo src={photos.about} alt={t.home.toolsAlt} sizes="(max-width: 700px) 90vw, 560px" />
+    <div>
+      <h2>{t.home.aboutTitle}</h2>
+      <p class="lead">{t.home.aboutText}</p>
+      <div class="buttons">
+        <a class="button line" href={path(lang, 'about')}>{t.home.aboutLink}</a>
+      </div>
+    </div>
+  </section>
+  <Closing lang={lang} />
+</Base>

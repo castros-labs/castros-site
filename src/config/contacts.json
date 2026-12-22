@@ -1,0 +1,14 @@
+{
+  "name": "Leandro Castro",
+  "phoneE164": "+351924159239",
+  "whatsappE164": "+351924159239",
+  "email": "castrosfix@gmail.com",
+  "area": {
+    "pt": "Guimarães e arredores",
+    "en": "Guimarães and nearby"
+  },
+  "whatsappText": {
+    "pt": "Olá! Queria pedir um orçamento.",
+    "en": "Hello! I'd like to ask for a quote."
+  }
+}

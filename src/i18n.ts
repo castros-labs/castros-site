@@ -3,7 +3,9 @@
 export const LANGS = ['pt', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export const PAGES = ['home', 'services', 'process', 'about', 'contacts'] as const;
+/** The tabs of the header. The other pages are only in the footer. */
+export const TABS = ['home', 'services', 'process', 'about', 'contacts'] as const;
+export const PAGES = [...TABS, 'privacy'] as const;
 export type Page = (typeof PAGES)[number];
 
 const PATHS: Record<Lang, Record<Page, string>> = {
@@ -13,6 +15,7 @@ const PATHS: Record<Lang, Record<Page, string>> = {
     process: '/como-funciona',
     about: '/sobre',
     contacts: '/contactos',
+    privacy: '/privacidade',
   },
   en: {
     home: '/en',
@@ -20,6 +23,7 @@ const PATHS: Record<Lang, Record<Page, string>> = {
     process: '/en/how-it-works',
     about: '/en/about',
     contacts: '/en/contact',
+    privacy: '/en/privacy',
   },
 };
 

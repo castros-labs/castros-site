@@ -1,0 +1,32 @@
+---
+import { emailLink, emailText } from '../config/contacts';
+import { content } from '../content/site';
+import type { Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].privacy;
+---
+
+<Base lang={lang} page="privacy">
+  <article class="band wrap prose">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.intro}</p>
+    {
+      t.sections.map(({ title, paragraphs }) => (
+        <section>
+          <h2>{title}</h2>
+          {paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+        </section>
+      ))
+    }
+    <p><a href={emailLink}>{emailText}</a></p>
+    <p class="help">{t.updated}</p>
+  </article>
+</Base>

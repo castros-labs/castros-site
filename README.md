@@ -1,4 +1,4 @@
-# Castro's — public site
+# castro's — public site
 
 > The public site of the **castros-labs** repair hobby, at `castrosfix.pt`: what is repaired, how it works, contacts, prices, free quote requests, repair tracking, reviews and before/after photos. Static, in Portuguese and English, without cookies. From phase S1 on, its content is edited and published from [Castro's Hub](https://github.com/castros-labs/castros-hub).
 

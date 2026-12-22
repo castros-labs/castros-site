@@ -344,7 +344,7 @@ const pt = (area: string): Content => ({
     sections: [
       {
         title: 'Quem é o responsável',
-        paragraphs: [`${ownerName}, que faz as reparações da castro’s. O contacto está no fim desta página.`],
+        paragraphs: [`${ownerName}, que faz as reparações do castro’s. O contacto está no fim desta página.`],
       },
       {
         title: 'Que dados guardamos',

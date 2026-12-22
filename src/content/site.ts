@@ -82,26 +82,26 @@ const pt = (area: string): Content => ({
   },
   meta: {
     home: {
-      title: 'Castro’s · Reparação de equipamentos eletrónicos',
+      title: 'castro’s · Reparação de equipamentos eletrónicos',
       description:
         `Reparação de telemóveis, portáteis, tablets, consolas e outros equipamentos eletrónicos em ${area}. Orçamentos gratuitos.`,
     },
     services: {
-      title: 'Serviços · Castro’s',
+      title: 'Serviços · castro’s',
       description:
         'O que reparamos: ecrãs, baterias, conectores de carga, aquecimento, lentidão e muito mais, em todo o tipo de equipamentos eletrónicos.',
     },
     process: {
-      title: 'Como funciona · Castro’s',
+      title: 'Como funciona · castro’s',
       description:
         'Do primeiro contacto à entrega: diagnóstico e orçamento gratuitos, reparação e 90 dias de garantia.',
     },
     about: {
-      title: 'Sobre · Castro’s',
-      description: 'O que é o Castro’s e como trabalhamos: gosto por eletrónica e conversa clara.',
+      title: 'Sobre · castro’s',
+      description: 'O que é o castro’s e como trabalhamos: gosto por eletrónica e conversa clara.',
     },
     contacts: {
-      title: 'Contactos · Castro’s',
+      title: 'Contactos · castro’s',
       description: `Fale connosco por WhatsApp, telefone ou e-mail. Recolha e entrega em ${area}.`,
     },
   },
@@ -109,7 +109,7 @@ const pt = (area: string): Content => ({
     skip: 'Saltar para o conteúdo',
     mainNav: 'Principal',
     language: 'Língua',
-    homeLink: 'Castro’s, página inicial',
+    homeLink: 'castro’s, página inicial',
     askQuote: 'Pedir orçamento',
     askFreeQuote: 'Pedir orçamento gratuito',
     call: 'Ligar',
@@ -134,8 +134,8 @@ const pt = (area: string): Content => ({
     stepsTitle: 'Do primeiro contacto à entrega',
     aboutTitle: 'Reparar antes de deitar fora',
     aboutText:
-      'O Castro’s nasceu do gosto por eletrónica e por dar mais anos de vida às coisas.',
-    aboutLink: 'Conhecer o Castro’s',
+      'O castro’s nasceu do gosto por eletrónica e por dar mais anos de vida às coisas.',
+    aboutLink: 'Conhecer o castro’s',
     toolsAlt: 'Pontas de precisão para abrir equipamentos eletrónicos',
   },
   services: {
@@ -261,12 +261,12 @@ const pt = (area: string): Content => ({
     ],
   },
   about: {
-    title: 'Sobre o Castro’s',
+    title: 'Sobre o castro’s',
     intro: 'Gosto por eletrónica, trabalho cuidado e conversa clara.',
     heading: 'Reparar é quase sempre melhor do que trocar',
     lead: 'Muitos equipamentos são postos de lado por causa de uma única peça.',
     paragraphs: [
-      'O Castro’s repara equipamentos eletrónicos por gosto. Cada um é aberto, visto com calma e tratado como se fosse nosso.',
+      'O castro’s repara equipamentos eletrónicos por gosto. Cada um é aberto, visto com calma e tratado como se fosse nosso.',
       'Explicamos o que encontrámos em palavras simples, dizemos o preço antes de começar e, quando não vale a pena reparar, também o dizemos.',
     ],
     photoAlt: 'Mãos a reparar o interior de um portátil',
@@ -301,26 +301,26 @@ const en = (area: string): Content => ({
   },
   meta: {
     home: {
-      title: 'Castro’s · Electronics repair',
+      title: 'castro’s · Electronics repair',
       description:
         `Repair of phones, laptops, tablets, consoles and other electronic devices in ${area}. Free quotes.`,
     },
     services: {
-      title: 'Services · Castro’s',
+      title: 'Services · castro’s',
       description:
         'What we repair: screens, batteries, charging ports, overheating, slow computers and much more, in all kinds of electronic devices.',
     },
     process: {
-      title: 'How it works · Castro’s',
+      title: 'How it works · castro’s',
       description:
         'From first contact to delivery: free diagnosis and quote, repair and a 90-day guarantee.',
     },
     about: {
-      title: 'About · Castro’s',
-      description: 'What Castro’s is and how we work: a love of electronics and plain talking.',
+      title: 'About · castro’s',
+      description: 'What castro’s is and how we work: a love of electronics and plain talking.',
     },
     contacts: {
-      title: 'Contact · Castro’s',
+      title: 'Contact · castro’s',
       description:
         `Talk to us on WhatsApp, by phone or by e-mail. Pick-up and delivery in ${area}.`,
     },
@@ -329,7 +329,7 @@ const en = (area: string): Content => ({
     skip: 'Skip to content',
     mainNav: 'Main',
     language: 'Language',
-    homeLink: 'Castro’s, home page',
+    homeLink: 'castro’s, home page',
     askQuote: 'Get a quote',
     askFreeQuote: 'Get a free quote',
     call: 'Call',
@@ -353,8 +353,8 @@ const en = (area: string): Content => ({
     allServices: 'See all services',
     stepsTitle: 'From first contact to delivery',
     aboutTitle: 'Repair it before you bin it',
-    aboutText: 'Castro’s grew out of a love of electronics and of making things last longer.',
-    aboutLink: 'Meet Castro’s',
+    aboutText: 'castro’s grew out of a love of electronics and of making things last longer.',
+    aboutLink: 'Meet castro’s',
     toolsAlt: 'Precision bits for opening electronic devices',
   },
   services: {
@@ -477,12 +477,12 @@ const en = (area: string): Content => ({
     ],
   },
   about: {
-    title: 'About Castro’s',
+    title: 'About castro’s',
     intro: 'A love of electronics, careful work and plain talking.',
     heading: 'Repairing is almost always better than replacing',
     lead: 'Many devices are put aside because of a single part.',
     paragraphs: [
-      'Castro’s repairs electronic devices for the love of it. Each one is opened, looked at calmly and treated as if it were our own.',
+      'castro’s repairs electronic devices for the love of it. Each one is opened, looked at calmly and treated as if it were our own.',
       'We explain what we found in simple words, give you the price before we start and, when a repair is not worth it, we say so too.',
     ],
     photoAlt: 'Hands repairing the inside of a laptop',

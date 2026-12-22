@@ -15,6 +15,7 @@ const PHONE_WIDTH = { first: 1080, other: 560 };
 
 const FORBIDDEN: [string, RegExp][] = [
   ['tax word', /(?<!\p{L})(faturas?|IVA|NIF|invoices?|VAT)(?!\p{L})/iu],
+  ['brand not in lowercase', /(?:Castro|CASTRO)(?:’|'|&#39;|&rsquo;)[sS]/],
   ['postal code', /\b\d{4}-\d{3}\b/],
   ['street address', /(?<!\p{L})(rua|avenida|travessa|praceta)\s+\p{Lu}/u],
   ['placeholder', /Localidade [A-Z]\b|example\.(com|pt)|910000001|\{area\}|undefined/],

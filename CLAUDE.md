@@ -33,6 +33,7 @@ Talk to the owner in **European Portuguese (PT-PT)**. Code, comments, commit mes
 ## Rules that are never broken
 
 - **The home address never appears**: not in pages, metadata, comments, commits or examples. Only the area.
+- **The brand is always `castro's`**, in lowercase, also at the start of a sentence or title.
 - **Never mention "fatura", "IVA" or "NIF"**, and never present the hobby as a company.
 - **Quotes are always free.** Prices are final client prices, "a partir de". Never costs or margins.
 - **No cookies, no browser storage, no third-party scripts, fonts or analytics.** The CSP enforces it.

@@ -55,8 +55,8 @@
 | **RF-SITE-07** | **Início**: fotografia grande com título e introdução, quatro garantias, categorias com fotografia, os passos do "Como funciona", um resumo do "Sobre" e, no S2, as avaliações mais recentes. | • Cada bloco leva à página respetiva. |
 | **RF-SITE-09** | **Como funciona**: diagnóstico gratuito → orçamento → reparação → **90 dias de garantia**, com o relatório de diagnóstico de antes e depois, e perguntas frequentes. Quando a avaria não é evidente, o valor só é dado depois do diagnóstico. Uma avaria que volte dentro da garantia é tratada sem custos **depois de validada**. | • S0: os textos estão em `src/content/site.ts`.<br>• S1: os passos vêm da versão publicada, pela ordem do Hub. |
 | **RF-SITE-11** | **404** com caminho de volta, `sitemap.xml`, `robots.txt`, título e descrição por página e imagem de partilha. As páginas de acompanhar e avaliar não são indexadas. | • Cada página tem título e descrição próprios.<br>• Um endereço inexistente responde com o código 404. |
-| **RF-SITE-40** | **Sobre**: o que é o Castro's e como trabalha. Fala só da marca, sem nome nem fotografia do dono. | • O nome do dono só aparece na página de privacidade. |
-| **RF-SITE-41** | **Fotografias** guardadas no próprio site, em WebP e em vários tamanhos. Até haver fotografias do dono, são de licença livre, com autor e origem em `src/assets/photos/credits.json`. | • Nenhuma fotografia é apresentada como uma reparação feita pelo Castro's.<br>• Trocar uma fotografia é substituir o ficheiro com o mesmo nome.<br>• O texto por cima cumpre o contraste AA com qualquer fotografia. |
+| **RF-SITE-40** | **Sobre**: o que é o castro's e como trabalha. Fala só da marca, sem nome nem fotografia do dono. | • O nome do dono só aparece na página de privacidade. |
+| **RF-SITE-41** | **Fotografias** guardadas no próprio site, em WebP e em vários tamanhos. Até haver fotografias do dono, são de licença livre, com autor e origem em `src/assets/photos/credits.json`. | • Nenhuma fotografia é apresentada como uma reparação feita pelo castro's.<br>• Trocar uma fotografia é substituir o ficheiro com o mesmo nome.<br>• O texto por cima cumpre o contraste AA com qualquer fotografia. |
 
 ### US-SITE-16 — Ler o site em inglês · `M` · S0
 
@@ -183,7 +183,7 @@
 |---|---|---|
 | **RF-SITE-35** | **Página de privacidade**: responsável (nome e e-mail), dados, finalidade, prazos (pedidos até 90 dias; avaliações enquanto publicadas; acompanhamento até 90 dias depois do fim) e direitos. | • Todos os formulários têm link para ela.<br>• Os prazos são os mesmos das regras de limpeza. |
 | **RF-SITE-36** | **Sem cookies, sem armazenamento no browser e sem conteúdo de terceiros**, garantido pela CSP. Por isso não há aviso de cookies. | • Uma visita completa não deixa nada guardado no browser.<br>• Todos os pedidos de rede vão para o próprio site ou para o Firestore. |
-| **RF-SITE-39** | **Linguagem**: o site nunca fala em fatura, IVA ou NIF (nem *invoice* ou *VAT*, em inglês), nem se apresenta como empresa. | • O build falha se um texto publicado contiver uma dessas palavras. |
+| **RF-SITE-39** | **Linguagem**: o site nunca fala em fatura, IVA ou NIF (nem *invoice* ou *VAT*, em inglês), nem se apresenta como empresa. A marca escreve-se sempre **castro's**, em minúsculas, também no início de uma frase. | • O CI falha se um texto publicado contiver uma dessas palavras ou a marca com maiúscula. |
 
 ### US-SITE-15 — Usar o site em qualquer telemóvel · `M` · S0
 

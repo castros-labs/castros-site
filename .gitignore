@@ -1,0 +1,22 @@
+# Node / Astro
+node_modules/
+dist/
+.astro/
+*.log
+
+# Secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+**/service-account*.json
+
+# Firebase
+.firebase/
+
+# Claude Code: personal settings
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/

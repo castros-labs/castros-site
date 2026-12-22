@@ -31,7 +31,8 @@
 
 The negative one is there on purpose: the page must always be designed with it.
 
-## Requests and tracking
+## Messages, requests and tracking
 
+- Messages: [`site-message.example.json`](https://github.com/castros-labs/castros-hub/blob/main/contracts/examples/site-message.example.json) (Cliente A by phone, in Portuguese; Cliente C by e-mail, in English).
 - Requests: [`lead.example.json`](https://github.com/castros-labs/castros-hub/blob/main/contracts/examples/lead.example.json) (Cliente A by WhatsApp, recommended by Cliente B; Cliente C by e-mail, with pick-up in Localidade A).
 - Tracking: `WO-0042` with `+351 910 000 001` or `cliente.a@example.com`, state "Pronto a levantar" ([vectors](https://github.com/castros-labs/castros-hub/blob/main/contracts/test-vectors/public-tracking.json)).

@@ -1,12 +1,12 @@
 # Screens
 
-> Eleven pages, the ones of the menu in Portuguese and English. Phone first (360 px). Content is at most 1200 px wide. Design: [brand](https://github.com/castros-labs/castros-hub/blob/main/brand/README.md): black `#050505` header and footer with the white logo, large dark repair photos with white text, then white and black sections, Inter, one main action per page.
+> Eleven pages. Those of S0 exist in Portuguese and English. Phone first (360 px). Content is at most 1200 px wide. Design: [brand](https://github.com/castros-labs/castros-hub/blob/main/brand/README.md): black `#050505` header and footer with the white logo, large dark repair photos with white text, then white and black sections, Inter, one main action per page.
 
 ## Common parts
 
 - **Header** (black, always visible): white logo, tabs ("Início", "Serviços", "Como funciona", "Sobre", "Contactos"; "Trabalhos" and "Avaliações" join in S2, when they have content), PT / EN, button "Pedir orçamento". Up to 900 px, the tabs go to a second row, which slides sideways on a phone. No JavaScript.
 - **Contact bar** (phone): WhatsApp and Ligar, fixed at the bottom of every page.
-- **Footer** (black): area, pages, the three contacts and, later, "Privacidade" (S1) and "Acompanhar reparação" (S2).
+- **Footer** (black): area, pages, the three contacts, "Privacidade" and, later, "Acompanhar reparação" (S2).
 - **Focus** visible on every control, "Saltar para o conteúdo" as the first link.
 
 ## Pages
@@ -20,8 +20,8 @@
 | 5 | Avaliações | `/avaliacoes` | Origin and moderation text, average, list | — | S2 |
 | 6 | Pedir orçamento | `/orcamento` | Form in one column, about two minutes. Confirmation on the same page | Enviar pedido | S2 |
 | 7 | Acompanhar reparação | `/acompanhar` | Number and contact, then the state card | Ver estado | S2 |
-| 8 | Contactos | `/contactos` · `/en/contact` | Three contact cards, area, pick-up and delivery note, what to say first. **S1:** plus travel fees | WhatsApp | S0 |
-| 9 | Privacidade | `/privacidade` | Controller, data, purposes, terms, rights | — | S1 |
+| 8 | Contactos | `/contactos` · `/en/contact` | Three contact cards, message form, area, pick-up and delivery note, what to say first. **S1:** plus travel fees | WhatsApp | S0 |
+| 9 | Privacidade | `/privacidade` · `/en/privacy` | Controller, data, purposes, terms, rights. In the footer and beside the consent, not in the menu | — | S0 |
 | 10 | 404 | — | "Esta página não existe", in both languages, with a link to each home page | Ir para o início | S0 |
 | 11 | Sobre | `/sobre` · `/en/about` | The brand and the way of working, without the owner's name or face | WhatsApp | S0 |
 
@@ -50,6 +50,7 @@ Below, on both: the six device tiles, the four steps on black, "Reparar antes de
 
 | Page | Loading | Empty or not found | Error |
 |---|---|---|---|
+| Contactos (message) | Button "A enviar…" | "Mensagem enviada", in place of the form | The text stays; WhatsApp with the message already written |
 | Pedir orçamento | Button "A enviar…", disabled | — | The text stays; WhatsApp with the request already written |
 | Acompanhar | "A procurar…" | "Não encontrámos uma reparação com estes dados" and the contacts | "Não foi possível consultar agora", contacts |
 | Avaliar | Button disabled | "Este link não é válido ou já foi usado" | The text stays, "Tentar de novo" |

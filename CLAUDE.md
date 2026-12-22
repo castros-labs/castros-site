@@ -14,7 +14,7 @@ Talk to the owner in **European Portuguese (PT-PT)**. Code, comments, commit mes
 |---|---|
 | User stories and RF-SITE-xx | `docs/01-requirements.md` |
 | Gherkin scenarios | `docs/02-gherkin.md` |
-| Publishing, quote requests, reviews, tracking, statistics | `docs/04-domain/` |
+| Contact messages, publishing, quote requests, reviews, tracking, statistics | `docs/04-domain/` |
 | Repo layout, Firestore calls, CSP, contact file, CI | `docs/05-architecture.md` |
 | Pages | `docs/06-screens.md` |
 | Fictitious content for development | `docs/07-seed-data.md` |
@@ -40,7 +40,8 @@ Talk to the owner in **European Portuguese (PT-PT)**. Code, comments, commit mes
 - **Every page of the menu exists in Portuguese and in English** (`src/content/site.ts`, `src/i18n.ts`). Change both languages together.
 - **Photos are files of this repository**, with author and source in `src/assets/photos/credits.json`. A stock photo is never presented as the owner's work.
 - **The owner's real contacts live only in `src/config/contacts.json`.** Documentation, fixtures and examples use fictitious data ("Cliente A", "Localidade A").
-- **The forms stay closed in production until the final test passes** (`site/settings.formsOpen`): a real request is real client data.
+- **Quote requests, reviews and tracking stay closed in production until the final test passes** (`site/settings.formsOpen`): a real request is real client data. The only exception is the message form of the contact page ([ADR-0016](https://github.com/castros-labs/castros-hub/blob/main/docs/adr/0016-contact-messages-before-final-test.md)), with its own switch.
+- **Scripts only where `scripts/check-site.ts` and `firebase.json` allow them**: today, the two contact pages.
 - **Negative reviews are never hidden.** The average counts every approved review.
 - Text from visitors is shown as plain text, never as HTML.
 - **0 €**: Firebase Spark, no Cloud Functions, no Cloud Storage. The domain is the only expense.

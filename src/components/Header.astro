@@ -1,7 +1,7 @@
 ---
 import { whatsappLink } from '../config/contacts';
 import { content } from '../content/site';
-import { HTML_LANG, LANGS, PAGES, path, type Lang, type Page } from '../i18n';
+import { HTML_LANG, LANGS, path, TABS, type Lang, type Page } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -21,7 +21,7 @@ const names: Record<Lang, string> = { pt: 'Português', en: 'English' };
     </a>
     <nav class="tabs" aria-label={t.ui.mainNav}>
       {
-        PAGES.map((item) => (
+        TABS.map((item) => (
           <a href={path(lang, item)} aria-current={item === page ? 'page' : undefined}>
             {t.nav[item]}
           </a>

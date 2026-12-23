@@ -11,7 +11,7 @@ flowchart LR
   end
   subgraph pub["Firebase public project"]
     P[("site/published<br/>versions · gallery")]
-    F[("leads · reviews<br/>publicTracking · siteStats")]
+    F[("messages · leads · reviews<br/>publicTracking · siteStats")]
     H["Hosting castrosfix"]
   end
   V(["Visitor"])
@@ -19,7 +19,7 @@ flowchart LR
   P -- "read, no account" --> J
   J -- "OIDC, no key" --> H
   H -- "HTML, CSS, images" --> V
-  V -- "4 small scripts, REST" --> F
+  V -- "5 small scripts, REST" --> F
 ```
 
 ## Repository layout
@@ -33,21 +33,20 @@ castros-site/
 │   ├── content/photos.ts         # which photo goes where
 │   ├── assets/photos/            # original photos and credits.json
 │   ├── i18n.ts                   # languages and the address of each page in each one
-│   ├── config/site.ts            # address, public project id and web API key per environment
+│   ├── config/firestore.ts       # public project; the emulator in `npm run dev`
 │   ├── content/load.ts           # reads and validates the published version (build time only)
 │   ├── contracts/                # generated in castros-hub, copied by contracts:pull
-│   ├── domain/                   # pure functions: normalise, trackingId, labels, visit source
-│   ├── firestore/rest.ts         # get and commit, about 100 lines, no SDK
+│   ├── domain/                   # pure functions: message (S0); trackingId, labels, visit source
 │   ├── layouts/  components/  views/
 │   ├── pages/                    # one line per address: Portuguese at the root, English in en/
-│   └── scripts/                  # quote.ts, review.ts, tracking.ts, visit.ts
+│   └── scripts/                  # contact.ts (S0); quote.ts, review.ts, tracking.ts, visit.ts
 ├── public/                       # logo, favicon, Inter (subset, woff2), robots.txt
 ├── scripts/                      # contracts:pull, check-site (size budget, forbidden words)
 ├── firebase.json                 # Hosting only: headers, redirects, clean URLs
 └── .github/workflows/            # ci, deploy, keepalive
 ```
 
-In **S0** there is no `load.ts`, `contracts/`, `domain/`, `firestore/` or `scripts/` inside `src/`: the pages are built from the texts and photos of this repository.
+In **S0** there is no `load.ts` or `contracts/`: the pages are built from the texts and photos of this repository, and `domain/message.ts` follows the `site-message` contract by hand. The only script is `contact.ts` (3 KB).
 
 ## Languages
 
@@ -67,7 +66,7 @@ In **S0** there is no `load.ts`, `contracts/`, `domain/`, `firestore/` or `scrip
 
 | Field | Example (fictitious) | Rule |
 |---|---|---|
-| `name` | `Técnico A` | Shown on the contact and privacy pages |
+| `name` | `Técnico A` | Shown on the privacy page only |
 | `phoneE164` | `+351910000001` | E.164 |
 | `whatsappE164` | `+351910000001` | E.164. May differ from the phone |
 | `email` | `contacto@example.com` | |
@@ -81,21 +80,22 @@ The Zod types are generated in castros-hub. `npm run contracts:pull` copies `src
 ## Firestore access
 
 - **At build time**: plain `GET` on public documents.
-- **In the browser**: `documents/{path}` to read one tracking document or one invite, and `documents:commit` for a request, a review or a visit, with `REQUEST_TIME` and `increment` transforms. The Firebase SDK would add more weight than the whole page.
-- The web API key identifies the project and is restricted to the site's addresses. It is not a secret and gives no access: the rules decide.
+- **In the browser**: `documents/{path}` to read one tracking document or one invite, and `documents:commit` for a message, a request, a review or a visit, with `REQUEST_TIME` and `increment` transforms. The Firebase SDK would add more weight than the whole page.
+- No API key: Firestore accepts anonymous calls without one, and the rules decide.
+- `npm run dev` always talks to the emulator (`demo-castros-public`, port 8180). `PUBLIC_FIRESTORE_HOST` and `PUBLIC_FIRESTORE_PROJECT` point a build there too, and `site:check` refuses such a build.
 - Each script is loaded only on its page. `visit.ts` is on every page, waits for the signals of a person and uses `fetch` with `keepalive`.
 
 ## Security headers
 
 | Header | Value |
 |---|---|
-| `Content-Security-Policy` | `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://firestore.googleapis.com; manifest-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests` |
+| `Content-Security-Policy` | `default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests`. Pages with a script add `script-src 'self'; connect-src https://firestore.googleapis.com` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | camera, microphone, geolocation and payment off |
 | `X-Content-Type-Options` | `nosniff` |
 | `Strict-Transport-Security` | One year |
 
-In S0 there are no scripts and no `connect-src`. Astro is configured not to inline styles or scripts, so no `unsafe-inline` is needed.
+Today only `/contactos` and `/en/contact` have a script. Each has its own rule in `firebase.json`, after the general one: Hosting sends the last value that matches. `site:check` compares those rules with the pages that do have a script. A new page with a script needs one plain rule, because a pattern with a slash inside brackets matches nothing. Astro is configured not to inline styles or scripts, so no `unsafe-inline` is needed.
 
 ## Domain and hosting
 

@@ -25,14 +25,19 @@ function displayPhone(phone: string): string {
 }
 
 export const area: Record<Lang, string> = contacts.area;
+/** The person responsible for the data of visitors, named only in the privacy page (RF-SITE-35). */
+export const ownerName = contacts.name;
 export const phoneText = displayPhone(contacts.phoneE164);
 export const emailText = contacts.email;
 
 export const phoneLink = `tel:${contacts.phoneE164}`;
 export const emailLink = `mailto:${contacts.email}`;
 
+/** The chat, without a text. */
+export const whatsappChat = `https://wa.me/${contacts.whatsappE164.slice(1)}`;
+
 /** Opens the chat with the first message already written in the language of the page. */
 export function whatsappLink(lang: Lang): string {
   const text = encodeURIComponent(contacts.whatsappText[lang]);
-  return `https://wa.me/${contacts.whatsappE164.slice(1)}?text=${text}`;
+  return `${whatsappChat}?text=${text}`;
 }

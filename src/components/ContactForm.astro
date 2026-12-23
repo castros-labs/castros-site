@@ -1,0 +1,99 @@
+---
+import { whatsappChat } from '../config/contacts';
+import { content } from '../content/site';
+import { MAX_MESSAGE, MAX_NAME } from '../domain/message';
+import { path, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].form;
+---
+
+{/* Hidden until the script is ready: without JavaScript, the three contacts above are enough (RF-SITE-43). */}
+<section id="message" class="band grey" data-lang={lang} hidden>
+  <div class="wrap split top-aligned">
+    <div>
+      <h2>{t.title}</h2>
+      <p class="lead">{t.intro}</p>
+    </div>
+    <div>
+      <form class="form" novalidate>
+        <div class="field">
+          <label for="message-name">{t.name}</label>
+          <input
+            id="message-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength={MAX_NAME}
+            required
+            aria-describedby="message-name-error"
+          />
+          <p id="message-name-error" class="error" hidden>{t.errors.name}</p>
+        </div>
+        <div class="field">
+          <label for="message-contact">{t.contact}</label>
+          <input
+            id="message-contact"
+            name="contact"
+            type="text"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="254"
+            required
+            aria-describedby="message-contact-error"
+          />
+          <p id="message-contact-error" class="error" hidden>{t.errors.contact}</p>
+        </div>
+        <div class="field">
+          <label for="message-text">{t.message}</label>
+          <textarea
+            id="message-text"
+            name="message"
+            rows="6"
+            maxlength={MAX_MESSAGE}
+            required
+            aria-describedby="message-text-help message-text-error"></textarea>
+          <p id="message-text-help" class="help">{t.messageHelp}</p>
+          <p id="message-text-error" class="error" hidden>{t.errors.message}</p>
+        </div>
+        <div class="trap" aria-hidden="true">
+          <input data-trap name="reference-2" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="field">
+          <div class="consent">
+            <input
+              id="message-consent"
+              name="consent"
+              type="checkbox"
+              required
+              aria-describedby="message-consent-error"
+            />
+            <label for="message-consent">
+              {t.consent}{' '}<a href={path(lang, 'privacy')} target="_blank">{t.consentLink}</a>.
+            </label>
+          </div>
+          <p id="message-consent-error" class="error" hidden>{t.errors.consent}</p>
+        </div>
+        <button class="button" type="submit" data-sending={t.sending}>{t.send}</button>
+      </form>
+      <div role="alert">
+        <p class="outcome" data-outcome="refused" hidden>{t.refused}</p>
+        <p class="outcome" data-outcome="failed" hidden>{t.failed}</p>
+        <p class="outcome" data-outcome="unsure" hidden>{t.unsure}</p>
+      </div>
+      <a class="button line" data-whatsapp={whatsappChat} href={whatsappChat} target="_blank" rel="noopener" hidden>
+        {t.whatsapp}
+      </a>
+      <div class="sent" data-outcome="sent" tabindex="-1" hidden>
+        <h3>{t.sentTitle}</h3>
+        <p>{t.sentText}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../scripts/contact.ts"></script>

@@ -1,6 +1,6 @@
 # Requisitos — site público (`US-SITE` / `RF-SITE`)
 
-> Âmbito: as páginas de `castrosfix.pt` e o job que as publica. O que o dono faz no backoffice (conteúdos, preços, moderação, pedidos) está no [castros-hub](https://github.com/castros-labs/castros-hub/blob/main/docs/01-requirements/cross-cutting-requirements.md) (`RF-HUB-44…54`) e o que acontece na bancada está na [Castro's Tech](https://github.com/castros-labs/castros-tech/blob/main/docs/01-requirements.md) (`RF-TECH-92…97`). Os RNF globais (`RNF-01…32`) também se aplicam aqui.
+> Âmbito: as páginas de `castrosfix.pt` e o job que as publica. O que o dono faz no backoffice (conteúdos, preços, moderação, pedidos) está no [castros-hub](https://github.com/castros-labs/castros-hub/blob/main/docs/01-requirements/cross-cutting-requirements.md) (`RF-HUB-44…55`) e o que acontece na bancada está na [Castro's Tech](https://github.com/castros-labs/castros-tech/blob/main/docs/01-requirements.md) (`RF-TECH-92…97`). Os RNF globais (`RNF-01…32`) também se aplicam aqui.
 >
 > **Prioridade:** `M` Must · `S` Should · `C` Could. As regras detalhadas estão em [04-domain](04-domain/). **IDs estáveis:** um requisito nunca muda de número.
 >
@@ -10,7 +10,7 @@
 
 | Épico | US | RF | Fase |
 |---|---|---|---|
-| E1 — Contactos | US-SITE-01…02 | RF-SITE-01…05 | S0 |
+| E1 — Contactos | US-SITE-01…02, 17 | RF-SITE-01…05, 43…44 | S0 |
 | E2 — Páginas e preços | US-SITE-03…05, 16 | RF-SITE-06…11, 40…42 | S0 (06, 07, 09, 10, 11, 40…42, com textos no repositório); S1 (08 e textos vindos do Hub) |
 | E3 — Publicação | US-SITE-06 | RF-SITE-12…15 | S1 |
 | E4 — Pedir orçamento | US-SITE-07…08 | RF-SITE-16…21 | S2 |
@@ -18,7 +18,7 @@
 | E6 — Avaliações | US-SITE-10…11 | RF-SITE-26…29 | S2 |
 | E7 — Trabalhos | US-SITE-12 | RF-SITE-30…31 | S2 |
 | E8 — Estatísticas | US-SITE-13 | RF-SITE-32…34 | S2 |
-| E9 — Privacidade, acessibilidade e desempenho | US-SITE-14…15 | RF-SITE-35…39 | S0 (36…39); S1 (35) |
+| E9 — Privacidade, acessibilidade e desempenho | US-SITE-14…15 | RF-SITE-35…39 | S0 |
 
 ---
 
@@ -42,6 +42,15 @@
 |---|---|---|
 | **RF-SITE-04** | `https://castrosfix.pt/` serve o site por HTTPS. `www.castrosfix.pt` e `http://` redirecionam para esse endereço. | • O QR impresso abre a página.<br>• Os quatro endereços acabam em `https://castrosfix.pt/`. |
 | **RF-SITE-05** | **Os contactos vivem num só ficheiro** (`src/config/contacts.json`). Todas as páginas os leem daí. | • Mudar o telefone altera uma linha.<br>• Um contacto com formato inválido faz falhar o build. |
+
+### US-SITE-17 — Escrever sem sair do site · `M` · S0
+
+**Como** visitante, **quero** enviar uma mensagem a partir da página Contactos **para** falar com o técnico sem ter WhatsApp nem abrir o meu e-mail.
+
+| RF | Descrição | Critérios de aceitação |
+|---|---|---|
+| **RF-SITE-43** | **Formulário de mensagem** na página Contactos, nas duas línguas: nome, e-mail ou telemóvel num só campo, mensagem até 1000 caracteres e consentimento por caixa desmarcada, com link para a privacidade. Ver [regras](04-domain/contact-messages.md). | • Os erros aparecem junto ao campo, o foco vai para o primeiro e nada do que foi escrito se perde.<br>• Um duplo toque em "Enviar", ou enviar de novo depois de uma falha de rede, cria uma só mensagem.<br>• Sem JavaScript, o formulário não aparece e ficam os três contactos.<br>• O texto indica o WhatsApp para casos urgentes. |
+| **RF-SITE-44** | **Proteção e alternativa**: campo-armadilha, 50 mensagens por dia nas regras e interruptor próprio (`messagesOpen`). Quando o envio é recusado ou falha, a página propõe o WhatsApp com a mensagem já escrita. | • A 51.ª mensagem do dia não é gravada e o visitante vê a alternativa.<br>• Só as duas páginas de contactos têm script e ligação ao Firestore; o CI falha se outra tiver. |
 
 ## E2 — Páginas e preços
 
@@ -175,13 +184,13 @@
 
 ## E9 — Privacidade, acessibilidade e desempenho
 
-### US-SITE-14 — Saber o que acontece aos meus dados · `M` · S0/S1
+### US-SITE-14 — Saber o que acontece aos meus dados · `M` · S0
 
 **Como** visitante, **quero** saber que dados são guardados e durante quanto tempo **para** decidir se os dou.
 
 | RF | Descrição | Critérios de aceitação |
 |---|---|---|
-| **RF-SITE-35** | **Página de privacidade**: responsável (nome e e-mail), dados, finalidade, prazos (pedidos até 90 dias; avaliações enquanto publicadas; acompanhamento até 90 dias depois do fim) e direitos. | • Todos os formulários têm link para ela.<br>• Os prazos são os mesmos das regras de limpeza. |
+| **RF-SITE-35** | **Página de privacidade**: responsável (nome e e-mail), dados, finalidade, prazos e direitos, nas duas línguas. No S0 fala das mensagens de contacto (90 dias). No S2 junta os pedidos (até 90 dias), as avaliações (enquanto publicadas) e o acompanhamento (até 90 dias depois do fim). | • Todos os formulários têm link para ela.<br>• Os prazos são os mesmos das regras de limpeza. |
 | **RF-SITE-36** | **Sem cookies, sem armazenamento no browser e sem conteúdo de terceiros**, garantido pela CSP. Por isso não há aviso de cookies. | • Uma visita completa não deixa nada guardado no browser.<br>• Todos os pedidos de rede vão para o próprio site ou para o Firestore. |
 | **RF-SITE-39** | **Linguagem**: o site nunca fala em fatura, IVA ou NIF (nem *invoice* ou *VAT*, em inglês), nem se apresenta como empresa. A marca escreve-se sempre **castro's**, em minúsculas, também no início de uma frase. | • O CI falha se um texto publicado contiver uma dessas palavras ou a marca com maiúscula. |
 

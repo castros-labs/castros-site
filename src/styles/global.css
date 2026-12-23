@@ -13,6 +13,7 @@
   --line: #dcdce0;
   --muted: #55555a;
   --on-black: #c9c9ce;
+  --error: #b3121d;
   --gutter: max(5vw, 20px);
   color-scheme: light;
 }
@@ -509,7 +510,7 @@ h3 {
   margin-top: 1rem;
 }
 
-.split p:not(.lead) {
+.split p:not([class]) {
   color: var(--muted);
 }
 
@@ -657,6 +658,141 @@ h3 {
 .way:hover strong {
   text-decoration: underline;
   text-underline-offset: 0.25em;
+}
+
+/* Message form */
+
+.form {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.field label {
+  font-weight: 650;
+}
+
+.form :is(input[type='text'], textarea) {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.95rem;
+  /* 3:1 against the grey around it (WCAG 1.4.11) */
+  border: 1.5px solid #77777d;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--error);
+  outline-color: var(--error);
+}
+
+.field .help,
+.field .error {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.field .error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.consent input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--black);
+}
+
+.consent label {
+  font-weight: 400;
+}
+
+.form .button {
+  justify-self: start;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.form .button[aria-disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Not display: none, which some robots skip. */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.outcome {
+  margin-block: 1.4rem 1rem;
+  color: var(--black);
+  font-weight: 600;
+}
+
+.sent {
+  padding: 1.6rem;
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.sent p {
+  margin-top: 0.4rem;
+}
+
+/* Without the form, the next band keeps the page from being all white. */
+#message[hidden] ~ .after-form {
+  background: var(--grey);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Privacy */
+
+.prose {
+  max-width: 46rem;
+}
+
+.prose section {
+  margin-top: 2.25rem;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+}
+
+.prose p:not(.lead) {
+  margin-top: 0.75rem;
+}
+
+.prose section + p {
+  font-weight: 650;
+}
+
+.help {
+  color: var(--muted);
 }
 
 /* Footer */

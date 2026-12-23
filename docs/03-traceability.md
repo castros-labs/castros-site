@@ -46,6 +46,8 @@
 | US-SITE-03 | RF-SITE-40 | Sobre, só com a marca | TC-SITE-40 | M | — |
 | US-SITE-03 | RF-SITE-41 | Fotografias no próprio site, com créditos e contraste do texto | TC-SITE-41 | CI+M | — |
 | US-SITE-16 | RF-SITE-42 | Páginas equivalentes em português e inglês, ligadas entre si | TC-SITE-42 | CI | — |
+| US-SITE-17 | RF-SITE-43 | Formulário de mensagem; repetir o envio cria uma só | TC-SITE-43 | U+E+G | MSG-01, 02, 04 |
+| US-SITE-17 | RF-SITE-44 | Interruptor, teto de 50, armadilha e WhatsApp; scripts só nos contactos | TC-SITE-44 | R+CI+G | MSG-03, TET-05 |
 
 ## Cobertura por RNF
 
@@ -54,7 +56,7 @@
 | RNF-01 | Projetos públicos em Spark, sem conta de faturação (checklist do [castros-hub](https://github.com/castros-labs/castros-hub/blob/main/docs/06-operations/environments.md)) |
 | RNF-12 | Testes de regras do projeto público: cada linha da matriz de acesso, permitido e negado |
 | RNF-13 | Nenhum segredo no repositório; deploy por OIDC |
-| RNF-14 | CSP e restrição da chave web por *referrer* |
+| RNF-14 | CSP; o site não usa nenhuma chave, só o Hub, com restrição por *referrer* |
 | RNF-17 | Só o ficheiro de contactos tem dados reais, e são públicos |
 | RNF-20 | TC-SITE-37 |
 | RNF-25 | O CI confirma que a cópia dos contratos é a do commit fixado |

@@ -1,4 +1,5 @@
 ---
+import ContactForm from '../components/ContactForm.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import {
@@ -41,7 +42,8 @@ const t = content[lang];
       </a>
     </li>
   </ul>
-  <section class="band grey">
+  <ContactForm lang={lang} />
+  <section class="band after-form">
     <div class="wrap split top-aligned">
       <div>
         <h2>{area[lang]}</h2>

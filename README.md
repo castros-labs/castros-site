@@ -13,7 +13,8 @@
 | Area | Highlights | Phase |
 |---|---|---|
 | **Pages** | Home behind the QR of the business cards, services, how it works, about and contacts, in Portuguese and English | S0 |
-| **Prices** | Prices "a partir de", travel fees, privacy page | S1 |
+| **Contact messages** | Form on the contact page, read and answered in the Hub. Privacy page | S0 |
+| **Prices** | Prices "a partir de", travel fees | S1 |
 | **Publishing** | The Hub writes an immutable version; an hourly job builds static pages and deploys them without any stored key | S1 |
 | **Quote requests** | Short form, no account. The request reaches Castro's Tech and becomes a client and a work order | S2 |
 | **Repair tracking** | WO number + phone or e-mail. Shows the state and the dates, nothing else | S2 |
@@ -25,7 +26,7 @@
 Start at **[docs/README.md](docs/README.md)**.
 
 - Requirements: [US / RF](docs/01-requirements.md) · [Gherkin](docs/02-gherkin.md) · [Traceability](docs/03-traceability.md)
-- Domain: [publishing](docs/04-domain/publishing.md) · [quote requests](docs/04-domain/quote-requests.md) · [reviews](docs/04-domain/reviews.md) · [repair tracking](docs/04-domain/repair-tracking.md) · [statistics](docs/04-domain/statistics.md)
+- Domain: [contact messages](docs/04-domain/contact-messages.md) · [publishing](docs/04-domain/publishing.md) · [quote requests](docs/04-domain/quote-requests.md) · [reviews](docs/04-domain/reviews.md) · [repair tracking](docs/04-domain/repair-tracking.md) · [statistics](docs/04-domain/statistics.md)
 - [Architecture](docs/05-architecture.md) · [Screens](docs/06-screens.md) · [Seed data](docs/07-seed-data.md)
 
 The decision to keep public data in its own Firebase project ([ADR-0015](https://github.com/castros-labs/castros-hub/blob/main/docs/adr/0015-public-site-separate-project.md)), its security rules, the contracts and the Site module of the Hub live in [`castros-hub`](https://github.com/castros-labs/castros-hub).
@@ -36,7 +37,7 @@ Astro (static output) · TypeScript · plain CSS · Inter, self-hosted · Zod ty
 
 ## Getting started
 
-Node 26. No Firebase project or account is needed in phase S0.
+Node 26. No Firebase project or account is needed. In development, the message form talks to the emulator of the public project: run `npx firebase emulators:start --only auth,firestore --project demo-castros-public --config firebase/public/firebase.json` in castros-hub. Without it, the form offers WhatsApp.
 
 ```bash
 npm ci

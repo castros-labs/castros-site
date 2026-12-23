@@ -1,6 +1,53 @@
 # Critérios de aceitação em Gherkin
 
-Cinco fluxos críticos: **pedido de orçamento**, **avaliação com convite**, **acompanhamento**, **publicação** e **tetos diários**. Os identificadores do acompanhamento coincidem com `public-tracking.json` em `castros-hub/contracts/test-vectors/`. Todos os dados são fictícios.
+Seis fluxos críticos: **mensagem de contacto**, **pedido de orçamento**, **avaliação com convite**, **acompanhamento**, **publicação** e **tetos diários**. Os identificadores do acompanhamento coincidem com `public-tracking.json` em `castros-hub/contracts/test-vectors/`. Todos os dados são fictícios.
+
+## Funcionalidade: Enviar mensagem
+
+```gherkin
+# language: pt
+Funcionalidade: Enviar uma mensagem pela página Contactos
+  Como visitante
+  Quero escrever ao técnico sem sair do site
+  Para não depender do WhatsApp
+
+  Contexto:
+    Dado que o dono ligou "Receber mensagens do site"
+    E hoje foram recebidas 3 mensagens
+
+  Esquema do Cenário: MSG-01 — um só campo para o contacto
+    Quando preencho o nome "Cliente A", o contacto "<escrito>" e a mensagem "Reparam colunas?"
+    E aceito a política de privacidade
+    E envio a mensagem
+    Então a mensagem é gravada com o contacto "<gravado>" e o estado "por responder"
+    E o contador do dia passa a 4
+    E vejo "Mensagem enviada"
+
+    Exemplos:
+      | escrito               | gravado               |
+      | 910 000 001           | +351910000001         |
+      | 0034 600 000 001      | +34600000001          |
+      | Cliente.A@Example.com | cliente.a@example.com |
+
+  Cenário: MSG-02 — campos por corrigir
+    Quando envio sem preencher nada
+    Então nada é gravado
+    E cada campo mostra o seu erro
+    E o foco fica no nome
+
+  Cenário: MSG-03 — mensagens desligadas
+    Dado que o dono desligou "Receber mensagens do site"
+    Quando envio uma mensagem válida
+    Então a gravação é recusada
+    E o texto continua no formulário
+    E a página propõe o WhatsApp com a mensagem já escrita
+
+  Cenário: MSG-04 — a resposta perde-se no caminho
+    Dado que a mensagem foi gravada mas a resposta não chegou ao telemóvel
+    Quando envio de novo
+    Então continua a existir uma só mensagem
+    E a página diz que a mensagem pode já ter chegado
+```
 
 ## Funcionalidade: Pedir orçamento
 
@@ -172,6 +219,12 @@ Funcionalidade: Limitar o que um visitante anónimo consegue gastar
     Quando envio outro
     Então a gravação é recusada
     E a página propõe o WhatsApp com o texto que escrevi
+
+  Cenário: TET-05 — as mensagens têm o seu próprio limite
+    Dado que hoje já foram recebidas 50 mensagens e nenhum pedido
+    Quando envio outra mensagem
+    Então a gravação é recusada
+    E o contador dos pedidos não muda
 
   Cenário: TET-02 — uma visita conta uma vez
     Dado que hoje há 10 visitas contadas

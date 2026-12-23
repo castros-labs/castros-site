@@ -1,7 +1,7 @@
 // Every text of the site, in both languages. The English version has the type of the Portuguese one,
 // so a missing translation fails the typecheck (RF-SITE-42).
 // In S1 the headline, intro, steps, services and area come from the version published by the Hub.
-import { area } from '../config/contacts';
+import { area, ownerName } from '../config/contacts';
 import type { Lang, Page } from '../i18n';
 
 /** The device categories of the contracts that the site shows. */
@@ -69,6 +69,30 @@ interface Content {
     helpTitle: string;
     help: string;
   };
+  form: {
+    title: string;
+    intro: string;
+    name: string;
+    contact: string;
+    message: string;
+    messageHelp: string;
+    /** Followed by the link to the privacy page. */
+    consent: string;
+    consentLink: string;
+    send: string;
+    sending: string;
+    errors: { name: string; contact: string; message: string; consent: string };
+    sentTitle: string;
+    sentText: string;
+    /** Closed, or the day is full. */
+    refused: string;
+    /** No connection. */
+    failed: string;
+    /** An answer was lost: the message may have arrived. */
+    unsure: string;
+    whatsapp: string;
+  };
+  privacy: { title: string; intro: string; sections: { title: string; paragraphs: string[] }[]; updated: string };
   closing: Item;
 }
 
@@ -79,6 +103,7 @@ const pt = (area: string): Content => ({
     process: 'Como funciona',
     about: 'Sobre',
     contacts: 'Contactos',
+    privacy: 'Privacidade',
   },
   meta: {
     home: {
@@ -103,6 +128,10 @@ const pt = (area: string): Content => ({
     contacts: {
       title: 'Contactos · castro’s',
       description: `Fale connosco por WhatsApp, telefone ou e-mail. Recolha e entrega em ${area}.`,
+    },
+    privacy: {
+      title: 'Privacidade · castro’s',
+      description: 'Que dados guardamos quando nos envia uma mensagem, para quê e durante quanto tempo.',
     },
   },
   ui: {
@@ -285,6 +314,72 @@ const pt = (area: string): Content => ({
     helpTitle: 'O que ajuda no primeiro contacto',
     help: 'Marca e modelo, o que deixou de funcionar e quando começou. Se houver danos visíveis, uma fotografia.',
   },
+  form: {
+    title: 'Envie-nos uma mensagem',
+    intro: 'Respondemos para o contacto que deixar. Se for urgente, use o WhatsApp ou ligue.',
+    name: 'Nome',
+    contact: 'E-mail ou telemóvel',
+    message: 'Mensagem',
+    messageHelp: 'Até 1000 caracteres. Não escreva palavras-passe nem códigos de desbloqueio.',
+    consent: 'Li e aceito a',
+    consentLink: 'política de privacidade',
+    send: 'Enviar mensagem',
+    sending: 'A enviar…',
+    errors: {
+      name: 'Escreva o seu nome.',
+      contact: 'Escreva um e-mail ou um número de telefone válido. Se o número não for português, comece por + e o indicativo.',
+      message: 'Escreva a sua mensagem.',
+      consent: 'Para enviar, tem de aceitar a política de privacidade.',
+    },
+    sentTitle: 'Mensagem enviada',
+    sentText: 'Obrigado. Respondemos assim que possível.',
+    refused: 'Neste momento não conseguimos receber mensagens por aqui. O seu texto não se perdeu: pode enviá-lo por WhatsApp.',
+    failed: 'Não foi possível enviar. Verifique a ligação à Internet e tente de novo, ou envie por WhatsApp.',
+    unsure: 'Não conseguimos confirmar o envio, mas a mensagem pode já ter chegado. Se quiser ter a certeza, envie-a também por WhatsApp.',
+    whatsapp: 'Enviar por WhatsApp',
+  },
+  privacy: {
+    title: 'Privacidade',
+    intro: 'Este site não usa cookies nem segue as suas visitas. Só guardamos o que nos envia pelo formulário de contacto.',
+    sections: [
+      {
+        title: 'Quem é o responsável',
+        paragraphs: [`${ownerName}, que faz as reparações do castro’s. O contacto está no fim desta página.`],
+      },
+      {
+        title: 'Que dados guardamos',
+        paragraphs: [
+          'Quando envia uma mensagem, guardamos o nome, o e-mail ou o número de telefone, o texto, a língua da página e a data.',
+        ],
+      },
+      {
+        title: 'Para que servem',
+        paragraphs: [
+          'Só para responder à sua mensagem, com o consentimento que dá ao assinalar a caixa do formulário. Pode retirá-lo a qualquer momento.',
+          'Não enviamos publicidade, nem vendemos ou cedemos os seus dados.',
+        ],
+      },
+      {
+        title: 'Onde ficam',
+        paragraphs: [
+          'As mensagens ficam no Firebase, um serviço da Google, em servidores na União Europeia, e só o responsável as pode ler. A Google pode registar dados técnicos, como o endereço IP, para manter o serviço seguro.',
+          'Se respondermos por e-mail ou WhatsApp, ou se nos contactar por aí, a conversa fica também nesse serviço.',
+        ],
+      },
+      {
+        title: 'Durante quanto tempo',
+        paragraphs: ['Apagamos as mensagens do formulário ao fim de 90 dias, ou antes, se nos pedir.'],
+      },
+      {
+        title: 'Os seus direitos',
+        paragraphs: [
+          'Pode pedir para ver, corrigir ou apagar os seus dados. Basta escrever para o e-mail abaixo.',
+          'Se achar que não os tratámos bem, pode apresentar queixa à Comissão Nacional de Proteção de Dados (cnpd.pt).',
+        ],
+      },
+    ],
+    updated: 'Atualizado em 22/12/2026.',
+  },
   closing: {
     title: 'Tem um equipamento avariado?',
     text: 'Diga-nos o que se passa. O orçamento é gratuito e, se não for possível reparar, informamos sem custos.',
@@ -298,6 +393,7 @@ const en = (area: string): Content => ({
     process: 'How it works',
     about: 'About',
     contacts: 'Contact',
+    privacy: 'Privacy',
   },
   meta: {
     home: {
@@ -323,6 +419,10 @@ const en = (area: string): Content => ({
       title: 'Contact · castro’s',
       description:
         `Talk to us on WhatsApp, by phone or by e-mail. Pick-up and delivery in ${area}.`,
+    },
+    privacy: {
+      title: 'Privacy · castro’s',
+      description: 'What we keep when you send us a message, what for and for how long.',
     },
   },
   ui: {
@@ -500,6 +600,72 @@ const en = (area: string): Content => ({
       'Bring the device or arrange pick-up and delivery with us. If there is a travel fee, we tell you beforehand.',
     helpTitle: 'What helps at first contact',
     help: 'Brand and model, what stopped working and when it started. If there is visible damage, a photo.',
+  },
+  form: {
+    title: 'Send us a message',
+    intro: 'We reply to the contact you leave. If it is urgent, use WhatsApp or call.',
+    name: 'Name',
+    contact: 'E-mail or phone',
+    message: 'Message',
+    messageHelp: 'Up to 1000 characters. Do not write passwords or unlock codes.',
+    consent: 'I have read and accept the',
+    consentLink: 'privacy policy',
+    send: 'Send message',
+    sending: 'Sending…',
+    errors: {
+      name: 'Write your name.',
+      contact: 'Write a valid e-mail or phone number. If the number is not Portuguese, start with + and the country code.',
+      message: 'Write your message.',
+      consent: 'To send, you need to accept the privacy policy.',
+    },
+    sentTitle: 'Message sent',
+    sentText: 'Thank you. We will reply as soon as we can.',
+    refused: 'We cannot receive messages here right now. Your text is not lost: you can send it on WhatsApp.',
+    failed: 'It was not possible to send. Check your Internet connection and try again, or send it on WhatsApp.',
+    unsure: 'We could not confirm that it was sent, but the message may have arrived. To be sure, send it on WhatsApp too.',
+    whatsapp: 'Send on WhatsApp',
+  },
+  privacy: {
+    title: 'Privacy',
+    intro: 'This site uses no cookies and does not track your visits. We only keep what you send us with the contact form.',
+    sections: [
+      {
+        title: 'Who is responsible',
+        paragraphs: [`${ownerName}, who does the repairs at castro’s. The contact is at the end of this page.`],
+      },
+      {
+        title: 'What we keep',
+        paragraphs: [
+          'When you send a message, we keep your name, your e-mail or phone number, the text, the language of the page and the date.',
+        ],
+      },
+      {
+        title: 'What it is for',
+        paragraphs: [
+          'Only to reply to your message, with the consent you give by ticking the box in the form. You can withdraw it at any time.',
+          'We send no advertising, and we do not sell or give away your data.',
+        ],
+      },
+      {
+        title: 'Where it is kept',
+        paragraphs: [
+          'Messages are kept in Firebase, a Google service, on servers in the European Union, and only the person responsible can read them. Google may record technical data, such as the IP address, to keep the service secure.',
+          'If we reply by e-mail or WhatsApp, or if you contact us there, the conversation also stays in that service.',
+        ],
+      },
+      {
+        title: 'For how long',
+        paragraphs: ['We delete the messages of the form after 90 days, or sooner if you ask us.'],
+      },
+      {
+        title: 'Your rights',
+        paragraphs: [
+          'You can ask to see, correct or delete your data. Just write to the e-mail below.',
+          'If you think we did not handle it well, you can complain to the Portuguese data protection authority, CNPD (cnpd.pt).',
+        ],
+      },
+    ],
+    updated: 'Updated on 22/12/2026.',
   },
   closing: {
     title: 'Got a broken device?',

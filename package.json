@@ -24,7 +24,7 @@
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
-    "firebase-tools": "15.40.0",
+    "firebase-tools": "16.0.1",
     "globals": "17.15.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0"
